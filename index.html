@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Páginas Web — Clase 1 · Innova Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --innova-blue: #1a5fa8;
+  --innova-blue2: #1474c4;
+  --innova-green: #5aaa46;
+  --innova-orange: #f47920;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface2: #f0f3f8;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --text: #0f172a;
+  --muted: #64748b;
+  --dim: #94a3b8;
+  --html-c: #0ea5e9;
+  --html-bg: #e0f2fe;
+  --css-c: #f59e0b;
+  --css-bg: #fef3c7;
+  --js-c: #8b5cf6;
+  --js-bg: #ede9fe;
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Plus Jakarta Sans', sans-serif;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.05);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; min-height: 100vh; }
+
+/* TOP BAR */
+.topbar {
+  background: var(--innova-blue);
+  padding: 12px 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(26,95,168,0.3);
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-logo { height: 36px; }
+.topbar-info { text-align: right; }
+.topbar-title { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.9); letter-spacing: 0.04em; text-transform: uppercase; }
+.topbar-prof { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 1px; }
+.progress-wrap { height: 3px; background: rgba(255,255,255,0.2); }
+.progress-bar { height: 3px; background: linear-gradient(90deg, var(--innova-green), var(--innova-orange)); transition: width 0.4s ease; width: 16.6%; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--innova-blue) 0%, #0e3d6e 100%);
+  padding: 3rem 2rem 4rem;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero-content { position: relative; max-width: 680px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px; padding: 5px 16px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.25rem; color: rgba(255,255,255,0.85);
+}
+.hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--innova-green); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+.hero h1 { font-size: clamp(1.8rem,5vw,3rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.hero h1 span { color: var(--innova-orange); }
+.hero p { font-size: 15px; color: rgba(255,255,255,0.7); font-weight: 300; max-width: 520px; margin: 0 auto 2rem; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.hero-chip { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 5px 14px; font-size: 12px; color: rgba(255,255,255,0.8); }
+
+/* NAV */
+.nav-wrap { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 61px; z-index: 90; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.nav-steps { display: flex; max-width: 900px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; padding: 0 1rem; }
+.nav-steps::-webkit-scrollbar { display: none; }
+.nav-step { flex: 1; min-width: 110px; padding: 14px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--dim); cursor: pointer; border-bottom: 2px solid transparent; text-align: center; white-space: nowrap; background: none; border-left: none; border-right: none; border-top: none; transition: all 0.2s; font-family: var(--sans); }
+.nav-step:hover { color: var(--innova-blue); }
+.nav-step.active { color: var(--innova-blue); border-bottom-color: var(--innova-blue); }
+
+/* MAIN */
+.main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
+.panel { display: none; animation: fadeUp 0.3s ease; }
+.panel.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION HEADER */
+.section-head { margin-bottom: 1.5rem; }
+.section-head h2 { font-size: 1.5rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.section-head p { font-size: 14px; color: var(--muted); }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+.card-title { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--innova-blue); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 100px; letter-spacing: 0.04em; }
+
+/* STEP ROWS */
+.step-row { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--innova-blue); color: white; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.step-text strong { color: var(--text); font-weight: 600; }
+.step-text code { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-family: var(--mono); font-size: 12px; color: var(--innova-blue); }
+
+.tip { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: #1e40af; line-height: 1.6; margin-top: 1rem; display: flex; gap: 10px; }
+.tip-icon { font-size: 14px; flex-shrink: 0; }
+
+/* GLOSARIO */
+.gloss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gloss-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.gloss-card.done { border-color: var(--success); background: #f0fdf4; }
+.gloss-num { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.gloss-definition { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+.gloss-hint { font-size: 11px; color: var(--dim); margin-bottom: 6px; }
+.gloss-input-wrap { display: flex; gap: 8px; align-items: center; }
+.gloss-input { flex: 1; background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; font-family: var(--mono); color: var(--text); outline: none; transition: border-color 0.2s; letter-spacing: 0.04em; }
+.gloss-input:focus { border-color: var(--innova-blue); }
+.gloss-input.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+.gloss-input.wrong { border-color: #ef4444; background: #fef2f2; }
+.gloss-badge { font-size: 16px; opacity: 0; transition: opacity 0.3s; }
+.gloss-badge.show { opacity: 1; }
+.gloss-term { font-size: 16px; font-weight: 800; color: var(--innova-blue); margin-bottom: 4px; display: none; }
+.gloss-card.done .gloss-term { display: block; }
+.gloss-card.done .gloss-input-wrap { display: none; }
+.gloss-progress { display: flex; align-items: center; gap: 12px; background: var(--surface2); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 1.25rem; }
+.gloss-progress-bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden; }
+.gloss-progress-bar { height: 8px; background: linear-gradient(90deg, var(--innova-green), var(--innova-blue)); border-radius: 100px; transition: width 0.4s ease; width: 0%; }
+.gloss-progress-label { font-size: 13px; font-weight: 700; color: var(--innova-blue); min-width: 48px; text-align: right; }
+
+/* DEVTOOLS */
+.devtools { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border2); margin: 1.25rem 0; font-family: var(--mono); box-shadow: var(--shadow); }
+.dt-topbar { background: #2e2e2e; padding: 8px 14px; display: flex; gap: 6px; align-items: center; }
+.dt-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dt-tabs { background: #252525; padding: 0 14px; display: flex; gap: 2px; border-bottom: 1px solid #3a3a3a; overflow-x: auto; scrollbar-width: none; }
+.dt-tabs::-webkit-scrollbar { display: none; }
+.dt-tab { font-size: 11px; padding: 8px 14px; color: #888; border-bottom: 2px solid transparent; white-space: nowrap; font-family: var(--sans); }
+.dt-tab.active { color: var(--html-c); border-bottom-color: var(--html-c); }
+.dt-body { background: #1e1e1e; padding: 1rem 1.25rem; font-size: 12px; line-height: 2; min-height: 120px; }
+.t-tag { color: #f48771; }
+.t-attr { color: #9cdcfe; }
+.t-val { color: #ce9178; }
+.t-text { color: #d4d4d4; }
+.t-cm { color: #6a9955; font-style: italic; }
+.cursor { display: inline-block; width: 2px; height: 13px; background: #aeafad; animation: blink 1s infinite; vertical-align: middle; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* LIVE EDITOR */
+.editor-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin: 1.25rem 0; }
+.editor-pane { display: flex; flex-direction: column; }
+.editor-tabs { display: flex; background: #1e1e1e; border-bottom: 1px solid #3a3a3a; }
+.editor-tab { padding: 10px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; color: #666; font-family: var(--sans); border-bottom: 2px solid transparent; transition: all 0.15s; }
+.editor-tab:hover { color: #aaa; }
+.editor-tab.active { border-bottom-color: transparent; }
+.editor-tab.html { } .editor-tab.html.active { color: var(--html-c); border-bottom-color: var(--html-c); }
+.editor-tab.css.active { color: var(--css-c); border-bottom-color: var(--css-c); }
+.editor-tab.js.active { color: var(--js-c); border-bottom-color: var(--js-c); }
+.editor-area { display: none; flex: 1; }
+.editor-area.active { display: flex; flex-direction: column; }
+.code-textarea { flex: 1; width: 100%; min-height: 280px; background: #1e1e1e; color: #d4d4d4; font-family: var(--mono); font-size: 12px; line-height: 1.8; padding: 14px; border: none; outline: none; resize: none; tab-size: 2; }
+.preview-pane { border-left: 1px solid var(--border2); display: flex; flex-direction: column; }
+.preview-topbar { background: #f8fafc; border-bottom: 1px solid var(--border); padding: 8px 14px; display: flex; align-items: center; gap: 10px; }
+.preview-url { flex: 1; background: white; border: 1px solid var(--border); border-radius: 100px; padding: 4px 12px; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.preview-dots { display: flex; gap: 5px; }
+.preview-dot { width: 8px; height: 8px; border-radius: 50%; }
+.preview-iframe { flex: 1; width: 100%; min-height: 280px; border: none; background: white; }
+.run-btn { background: var(--innova-green); color: white; border: none; padding: 7px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--sans); letter-spacing: 0.02em; transition: opacity 0.15s; }
+.run-btn:hover { opacity: 0.88; }
+.editor-hint { font-size: 11px; color: var(--muted); background: var(--surface2); border-top: 1px solid var(--border); padding: 8px 14px; font-family: var(--mono); }
+
+/* LAYERS */
+.layer-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 1.25rem 0; }
+.layer-card { border-radius: var(--radius); padding: 1.25rem; border: 1px solid; }
+.layer-card.html { background: var(--html-bg); border-color: #bae6fd; }
+.layer-card.css { background: var(--css-bg); border-color: #fde68a; }
+.layer-card.js { background: var(--js-bg); border-color: #ddd6fe; }
+.layer-sym { font-family: var(--mono); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.layer-card.html .layer-sym { color: var(--html-c); }
+.layer-card.css .layer-sym { color: var(--css-c); }
+.layer-card.js .layer-sym { color: var(--js-c); }
+.layer-name { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.layer-card.html .layer-name { color: #0369a1; }
+.layer-card.css .layer-name { color: #92400e; }
+.layer-card.js .layer-name { color: #5b21b6; }
+.layer-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+.layer-code { background: rgba(0,0,0,0.06); border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 10px; line-height: 1.7; }
+.layer-card.html .layer-code { color: #0369a1; }
+.layer-card.css .layer-code { color: #92400e; }
+.layer-card.js .layer-code { color: #5b21b6; }
+
+/* HOUSE */
+.house-wrap { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; background: var(--surface2); border-radius: var(--radius); padding: 1.5rem; margin: 1rem 0; }
+.house-svg-wrap { flex: 0 0 auto; width: 200px; }
+.house-legend { flex: 1; min-width: 200px; }
+.legend-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; margin-top: 3px; }
+.legend-label { font-size: 13px; font-weight: 700; }
+.legend-sub { font-size: 12px; color: var(--muted); }
+
+/* REFLECT */
+.reflect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1rem 0; }
+.reflect-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.reflect-q { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--innova-blue); margin-bottom: 6px; }
+.reflect-hint { font-size: 12px; color: var(--muted); }
+.reflect-input { width: 100%; margin-top: 10px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 12px; font-family: var(--sans); color: var(--text); resize: vertical; min-height: 64px; outline: none; transition: border-color 0.2s; }
+.reflect-input:focus { border-color: var(--innova-blue); }
+
+/* TEACHER */
+.teacher-card { background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; }
+.tc-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #92400e; margin-bottom: 1rem; }
+.tc-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.tc-icon { width: 24px; height: 24px; border-radius: 50%; background: #fde68a; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; color: #92400e; font-family: var(--sans); }
+.tc-text { font-size: 13px; color: #78350f; line-height: 1.6; }
+.tc-text strong { color: #92400e; }
+
+/* BUTTONS */
+.nav-row { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: var(--radius); font-size: 13px; font-weight: 700; cursor: pointer; border: none; font-family: var(--sans); letter-spacing: 0.02em; transition: all 0.2s; text-decoration: none; }
+.btn-ghost { background: white; border: 1px solid var(--border2); color: var(--muted); }
+.btn-ghost:hover { border-color: var(--innova-blue); color: var(--innova-blue); }
+.btn-primary { background: var(--innova-blue); color: white; }
+.btn-primary:hover { background: #1474c4; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* CONGRATS */
+.congrats { text-align: center; padding: 2.5rem 1rem; }
+.congrats-icon { font-size: 3rem; margin-bottom: 1rem; }
+.congrats h2 { font-size: 1.8rem; font-weight: 800; color: var(--innova-blue); margin-bottom: 0.75rem; }
+.congrats p { color: var(--muted); max-width: 420px; margin: 0 auto 2rem; }
+.key-message { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; font-size: 14px; color: var(--text); line-height: 1.8; max-width: 560px; margin: 0 auto; font-style: italic; border-left: 4px solid var(--innova-blue); }
+
+footer { background: var(--innova-blue); color: rgba(255,255,255,0.6); text-align: center; padding: 1.5rem 2rem; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 10px; }
+footer img { height: 24px; opacity: 0.7; }
+
+@media(max-width:640px) {
+  .layer-grid, .reflect-grid, .gloss-grid { grid-template-columns: 1fr; }
+  .editor-wrap { grid-template-columns: 1fr; }
+  .preview-pane { border-left: none; border-top: 1px solid var(--border2); }
+  .house-wrap { flex-direction: column; }
+  .house-svg-wrap { width: 100%; max-width: 240px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <img src="data:image/png;base64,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" class="topbar-logo" alt="Innova Schools">
+  <div class="topbar-info">
+    <div class="topbar-title">Páginas Web · 6.º Semestre</div>
+    <div class="topbar-prof">Prof. [Tu Nombre] &nbsp;·&nbsp; Clase 1</div>
+  </div>
+</div>
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Actividad · Clase 1</div>
+    <h1>¿Cómo está hecha<br><span>tu página favorita?</span></h1>
+    <p>Explora el código que hay detrás de TikTok, YouTube e Instagram — y descubre que tú también puedes construir algo así.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">⏱ 40 minutos</span>
+      <span class="hero-chip">👥 Individual o parejas</span>
+      <span class="hero-chip">💻 Cel o laptop</span>
+      <span class="hero-chip">🧠 Sin código previo</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-steps" id="nav">
+    <button class="nav-step active" onclick="go(0)">0 · Glosario</button>
+    <button class="nav-step" onclick="go(1)">1 · Explorar</button>
+    <button class="nav-step" onclick="go(2)">2 · Editor en vivo</button>
+    <button class="nav-step" onclick="go(3)">3 · Las 3 capas</button>
+    <button class="nav-step" onclick="go(4)">4 · Reflexión</button>
+    <button class="nav-step" onclick="go(5)">5 · Docente</button>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- =================== PANEL 0: GLOSARIO =================== -->
+<div class="panel active" id="p0">
+  <div class="section-head">
+    <h2>Glosario de términos técnicos</h2>
+    <p>Lee la definición de cada término y escríbelo correctamente para desbloquear tu acceso a la siguiente sección.</p>
+  </div>
+
+  <div class="gloss-progress">
+    <span style="font-size:13px;color:var(--muted);font-weight:600">Progreso</span>
+    <div class="gloss-progress-bar-wrap"><div class="gloss-progress-bar" id="gloss-bar"></div></div>
+    <span class="gloss-progress-label" id="gloss-count">0 / 8</span>
+  </div>
+
+  <div class="gloss-grid" id="gloss-grid"></div>
+
+  <div class="tip" style="margin-top:1.25rem">
+    <span class="tip-icon">✏️</span>
+    <span>Escribe el término exacto (en inglés o como se indica). No importa mayúsculas. Cuando completes los 8, podrás continuar a la siguiente sección.</span>
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn btn-primary" id="btn-next-0" onclick="go(1)" disabled>Continuar: Explorar →</button>
+  </div>
+</div>
+
+<!-- =================== PANEL 1: EXPLORAR =================== -->
+<div class="panel" id="p1">
+  <div class="section-head">
+    <h2>Abre el DevTools y explora</h2>
+    <p>Vas a ver el código que hay detrás de tu página favorita, en tiempo real.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill" style="background:var(--html-bg);color:#0369a1">Paso 1 · 5 min</span> Abre el inspector</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Abre tu página web favorita — TikTok, YouTube, Instagram, Netflix, la que uses todos los días.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Haz <strong>clic derecho</strong> en cualquier parte y elige <strong>Inspeccionar</strong>. En computadora: <code>F12</code> o <code>Ctrl+Shift+I</code>. En Mac: <code>Cmd+Option+I</code>.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Verás el <strong>DevTools</strong>. No te asustes — esto es exactamente lo que usarás todo el semestre. Hoy solo vamos a curiosear.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Explora las pestañas <strong>Elements</strong>, <strong>Console</strong> y <strong>Network</strong>. ¿Qué crees que muestra cada una?</div></div>
+    <div class="tip"><span class="tip-icon">💡</span><span>En la pestaña <strong>Network</strong>, recarga la página y observa cuántas peticiones se hacen. ¡Son cientos! Cada imagen, fuente, y script es una petición separada.</span></div>
+  </div>
+
+  <div class="devtools">
+    <div class="dt-topbar">
+      <div class="dt-dot" style="background:#ff5f57"></div>
+      <div class="dt-dot" style="background:#febb2d"></div>
+      <div class="dt-dot" style="background:#28c840"></div>
+    </div>
+    <div class="dt-tabs">
+      <div class="dt-tab active">Elements</div>
+      <div class="dt-tab">Console</div>
+      <div class="dt-tab">Network</div>
+      <div class="dt-tab">Sources</div>
+    </div>
+    <div class="dt-body">
+      <span class="t-tag">&lt;html <span class="t-attr">lang</span>=<span class="t-val">"es"</span>&gt;</span><br>
+      &nbsp;<span class="t-tag">&lt;head&gt;</span><br>
+      &nbsp;&nbsp;<span class="t-tag">&lt;title&gt;</span><span class="t-text">Para Ti — TikTok</span><span class="t-tag">&lt;/title&gt;</span><br>
+      &nbsp;<span class="t-tag">&lt;/head&gt;</span><br>
+      &nbsp;<span class="t-tag">&lt;body&gt;</span><br>
+      &nbsp;&nbsp;<span class="t-tag">&lt;h1 <span class="t-attr">class</span>=<span class="t-val">"feed-title"</span>&gt;</span><span class="t-text" style="background:rgba(14,165,233,0.2);padding:0 4px">Para Ti</span><span class="t-tag">&lt;/h1&gt;</span><span class="cursor"></span><br>
+      &nbsp;&nbsp;<span class="t-tag">&lt;div <span class="t-attr">class</span>=<span class="t-val">"video-feed"</span>&gt;</span><span class="t-cm">  &lt;!-- 247 videos... --&gt;</span><br>
+      &nbsp;&nbsp;<span class="t-tag">&lt;/div&gt;</span><br>
+      &nbsp;<span class="t-tag">&lt;/body&gt;</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="pill" style="background:var(--html-bg);color:#0369a1">Paso 2 · Edita el HTML</span> Cambia un texto en vivo</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">En el panel <strong>Elements</strong>, haz clic en el ícono selector ↖ y luego clic en el título más grande de la página.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Haz <strong>doble clic</strong> en el texto dentro de la etiqueta <code>&lt;h1&gt;</code>. El texto se vuelve editable.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Escribe tu nombre o algo gracioso. Presiona <code>Enter</code>. ¿Cambió la página? <strong>Toma captura.</strong></div></div>
+    <div class="tip"><span class="tip-icon">🤔</span><span><strong>Pregunta clave:</strong> ¿Tu amigo en otra computadora ve el mismo cambio? ¿Por qué? Piénsalo antes del siguiente paso.</span></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-ghost" onclick="go(0)">← Glosario</button>
+    <button class="btn btn-primary" onclick="go(2)">Siguiente: Editor en vivo →</button>
+  </div>
+</div>
+
+<!-- =================== PANEL 2: EDITOR EN VIVO =================== -->
+<div class="panel" id="p2">
+  <div class="section-head">
+    <h2>Editor en vivo — HTML, CSS y JavaScript</h2>
+    <p>Edita el código en las tres pestañas y observa el resultado en tiempo real. ¡Experimenta libremente!</p>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="editor-wrap" style="border:none;border-radius:0;margin:0;">
+      <!-- EDITOR PANE -->
+      <div class="editor-pane">
+        <div class="editor-tabs">
+          <div class="editor-tab html active" onclick="switchTab('html')">HTML</div>
+          <div class="editor-tab css" onclick="switchTab('css')">CSS</div>
+          <div class="editor-tab js" onclick="switchTab('js')">JavaScript</div>
+          <div style="flex:1"></div>
+          <button class="run-btn" style="margin:6px 8px 6px 0;padding:5px 12px;" onclick="runCode()">▶ Ejecutar</button>
+        </div>
+        <div class="editor-area active" id="area-html">
+          <textarea class="code-textarea" id="code-html" spellcheck="false">&lt;!-- ✏️ Edita el HTML aquí --&gt;
+&lt;h1&gt;¡Hola, soy [tu nombre]!&lt;/h1&gt;
+&lt;p&gt;Esta es mi primera página web.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2&gt;Mis series favoritas&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Serie 1&lt;/li&gt;
+  &lt;li&gt;Serie 2&lt;/li&gt;
+  &lt;li&gt;Serie 3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2&gt;Mi canción del momento&lt;/h2&gt;
+&lt;p id="cancion"&gt;🎵 Escribe tu canción aquí&lt;/p&gt;
+&lt;button onclick="cambiarColor()"&gt;
+  Cambiar color
+&lt;/button&gt;</textarea>
+        </div>
+        <div class="editor-area" id="area-css">
+          <textarea class="code-textarea" id="code-css" spellcheck="false">/* 🎨 Edita el CSS aquí */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  color: #1a1a2e;
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #1a5fa8;
+  font-size: 2rem;
+  border-bottom: 3px solid #f47920;
+  padding-bottom: 8px;
+}
+
+h2 {
+  color: #5aaa46;
+  margin-top: 1rem;
+}
+
+ul {
+  padding-left: 1.5rem;
+  line-height: 2;
+}
+
+button {
+  background: #f47920;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #d4671a;
+}</textarea>
+        </div>
+        <div class="editor-area" id="area-js">
+          <textarea class="code-textarea" id="code-js" spellcheck="false">// ⚡ Edita el JavaScript aquí
+
+// Esta función cambia el color de fondo
+// al hacer clic en el botón
+function cambiarColor() {
+  const colores = [
+    '#f0f4ff', '#fff0f0',
+    '#f0fff4', '#fff8f0',
+    '#f5f0ff'
+  ];
+  const idx = Math.floor(Math.random() * colores.length);
+  document.body.style.background = colores[idx];
+  
+  const cancion = document.getElementById('cancion');
+  cancion.style.fontSize = '1.2rem';
+  cancion.style.fontWeight = 'bold';
+}</textarea>
+        </div>
+        <div class="editor-hint">Ctrl+Enter para ejecutar · Tab para indentar</div>
+      </div>
+      <!-- PREVIEW PANE -->
+      <div class="preview-pane">
+        <div class="preview-topbar">
+          <div class="preview-dots">
+            <div class="preview-dot" style="background:#ff5f57"></div>
+            <div class="preview-dot" style="background:#febb2d"></div>
+            <div class="preview-dot" style="background:#28c840"></div>
+          </div>
+          <div class="preview-url">vista-previa.html</div>
+          <button class="run-btn" onclick="runCode()">↺</button>
+        </div>
+        <iframe class="preview-iframe" id="preview-frame"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Desafíos de exploración</div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">A</div><div class="step-text"><strong>HTML:</strong> Agrega una imagen de algo que te guste usando <code>&lt;img src="URL" alt="descripción"&gt;</code>. Busca una URL de imagen en Google.</div></div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">B</div><div class="step-text"><strong>CSS:</strong> Cambia el color de fondo del <code>body</code> a tu color favorito. Los colores se escriben en inglés: <code>red</code>, <code>blue</code>, o en código hex: <code>#ff5733</code>.</div></div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">C</div><div class="step-text"><strong>JavaScript:</strong> Modifica la función para que muestre un <code>alert()</code> con un mensaje tuyo cuando se haga clic en el botón.</div></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-ghost" onclick="go(1)">← Explorar</button>
+    <button class="btn btn-primary" onclick="go(3)">Siguiente: Las 3 capas →</button>
+  </div>
+</div>
+
+<!-- =================== PANEL 3: 3 CAPAS =================== -->
+<div class="panel" id="p3">
+  <div class="section-head">
+    <h2>Las 3 capas de toda página web</h2>
+    <p>Toda página que existe — desde Google hasta TikTok — está construida con estas tres capas, siempre en este orden.</p>
+  </div>
+
+  <div class="layer-grid">
+    <div class="layer-card html">
+      <div class="layer-sym">&lt; &gt;</div>
+      <div class="layer-name" >HTML</div>
+      <div class="layer-desc">La <strong>estructura</strong>. Define qué elementos existen: títulos, párrafos, imágenes, botones, listas.</div>
+      <div class="layer-code">&lt;h1&gt;Hola&lt;/h1&gt;<br>&lt;p&gt;Un párrafo&lt;/p&gt;<br>&lt;img src="foto.jpg"&gt;<br>&lt;button&gt;Clic&lt;/button&gt;</div>
+    </div>
+    <div class="layer-card css">
+      <div class="layer-sym">{ }</div>
+      <div class="layer-name">CSS</div>
+      <div class="layer-desc">El <strong>diseño</strong>. Colores, tipografía, tamaños, posiciones. Hace que todo se vea bonito.</div>
+      <div class="layer-code">h1 {<br>&nbsp;color: #1a5fa8;<br>&nbsp;font-size: 2rem;<br>&nbsp;font-weight: bold;<br>}</div>
+    </div>
+    <div class="layer-card js">
+      <div class="layer-sym">( )</div>
+      <div class="layer-name">JavaScript</div>
+      <div class="layer-desc">El <strong>comportamiento</strong>. Reacciona a clics, anima elementos, conecta con el servidor.</div>
+      <div class="layer-code">btn.onclick = () => {<br>&nbsp;alert("¡Hola!");<br>&nbsp;cambiarColor();<br>}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">La analogía de la casa</div>
+    <div class="house-wrap">
+      <div class="house-svg-wrap">
+        <svg viewBox="0 0 240 185" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="90" width="160" height="88" fill="#e8edf4" stroke="#c8d3e0" stroke-width="1.5"/>
+          <polygon points="120,16 18,93 222,93" fill="#d1dae8" stroke="#b0bcce" stroke-width="1.5"/>
+          <rect x="100" y="130" width="38" height="48" rx="3" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1.5"/>
+          <rect x="52" y="105" width="40" height="28" rx="2" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="72" y1="105" x2="72" y2="133" stroke="#fbbf24" stroke-width="1"/>
+          <line x1="52" y1="119" x2="92" y2="119" stroke="#fbbf24" stroke-width="1"/>
+          <rect x="148" y="105" width="40" height="28" rx="2" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="168" y1="105" x2="168" y2="133" stroke="#fbbf24" stroke-width="1"/>
+          <line x1="148" y1="119" x2="188" y2="119" stroke="#fbbf24" stroke-width="1"/>
+          <rect x="155" y="32" width="22" height="38" fill="#d1dae8" stroke="#b0bcce" stroke-width="1"/>
+          <rect x="0" y="0" width="80" height="16" rx="8" fill="#e0f2fe"/>
+          <text x="40" y="11" font-size="8" fill="#0369a1" text-anchor="middle" font-family="sans-serif" font-weight="700">Tabiques = HTML</text>
+          <line x1="68" y1="14" x2="100" y2="90" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3,2"/>
+          <rect x="162" y="0" width="78" height="16" rx="8" fill="#fef3c7"/>
+          <text x="201" y="11" font-size="8" fill="#92400e" text-anchor="middle" font-family="sans-serif" font-weight="700">Pintura = CSS</text>
+          <line x1="186" y1="14" x2="165" y2="100" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
+          <rect x="65" y="165" width="110" height="16" rx="8" fill="#ede9fe"/>
+          <text x="120" y="176" font-size="8" fill="#5b21b6" text-anchor="middle" font-family="sans-serif" font-weight="700">Electricidad = JS</text>
+          <line x1="120" y1="165" x2="119" y2="145" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,2"/>
+        </svg>
+      </div>
+      <div class="house-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--html-c)"></div>
+          <div><div class="legend-label" style="color:var(--html-c)">Tabiques = HTML</div><div class="legend-sub">La estructura. Sin HTML no hay página, igual que sin tabiques no hay casa.</div></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--css-c)"></div>
+          <div><div class="legend-label" style="color:#92400e">Pintura = CSS</div><div class="legend-sub">Los colores y el estilo. Hace que algo funcional también sea bonito.</div></div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--js-c)"></div>
+          <div><div class="legend-label" style="color:var(--js-c)">Electricidad = JavaScript</div><div class="legend-sub">Lo que hace que las cosas pasen: botones, animaciones, datos en vivo.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tip"><span class="tip-icon">🏠</span><span>Al igual que una casa necesita las tres cosas — y en ese orden — una página web necesita HTML, CSS y JavaScript trabajando juntos. Este semestre aprenderás a dominar los tres.</span></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-ghost" onclick="go(2)">← Editor</button>
+    <button class="btn btn-primary" onclick="go(4)">Siguiente: Reflexión →</button>
+  </div>
+</div>
+
+<!-- =================== PANEL 4: REFLEXIÓN =================== -->
+<div class="panel" id="p4">
+  <div class="section-head">
+    <h2>Reflexión grupal</h2>
+    <p>Comparte tu captura con el grupo y responde estas preguntas. Escribe tus ideas antes de hablar en voz alta.</p>
+  </div>
+
+  <div class="reflect-grid">
+    <div class="reflect-card">
+      <div class="reflect-q">¿Qué cambiaste?</div>
+      <div class="reflect-hint">Describe qué elemento editaste y en qué página.</div>
+      <textarea class="reflect-input" placeholder="Ej: Cambié el título principal de TikTok..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <div class="reflect-q">¿La página real cambió?</div>
+      <div class="reflect-hint">¿Por qué sí o por qué no? ¿Qué significa eso?</div>
+      <textarea class="reflect-input" placeholder="Ej: No cambió porque solo modifiqué..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <div class="reflect-q">¿Qué capa modificaste?</div>
+      <div class="reflect-hint">¿Fue HTML, CSS o JavaScript? ¿Cómo lo sabes?</div>
+      <textarea class="reflect-input" placeholder="Ej: Creo que fue HTML porque..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <div class="reflect-q">¿Qué te sorprendió?</div>
+      <div class="reflect-hint">Lo más inesperado de explorar el código de una página real.</div>
+      <textarea class="reflect-input" placeholder="Lo que más me sorprendió fue..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <div class="reflect-q">En el editor en vivo...</div>
+      <div class="reflect-hint">¿Qué fue lo primero que cambiaste? ¿Funcionó como esperabas?</div>
+      <textarea class="reflect-input" placeholder="Lo primero que cambié fue..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <div class="reflect-q">¿Qué quieres construir?</div>
+      <div class="reflect-hint">Si pudieras hacer cualquier página web, ¿qué haría? ¿Para quién sería?</div>
+      <textarea class="reflect-input" placeholder="Me gustaría construir una página que..."></textarea>
+    </div>
+  </div>
+
+  <div class="congrats">
+    <div class="congrats-icon">🎯</div>
+    <h2>¡Actividad completada!</h2>
+    <p>Ya exploraste código real, editaste las tres capas de una página web y entendiste cómo funciona internet.</p>
+    <div class="key-message">"Cada página que ves en internet fue escrita por alguien — igual que tú. El DevTools te permite ver el trabajo de otros desarrolladores y aprender de él. Este semestre, vas a pasar de leer ese código a escribirlo."</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-ghost" onclick="go(3)">← Las 3 capas</button>
+    <button class="btn btn-primary" onclick="go(5)">Guía del docente →</button>
+  </div>
+</div>
+
+<!-- =================== PANEL 5: DOCENTE =================== -->
+<div class="panel" id="p5">
+  <div class="section-head">
+    <h2>Guía del docente</h2>
+    <p>Notas de facilitación, momentos clave y preguntas detonadoras para esta actividad.</p>
+  </div>
+
+  <div class="teacher-card">
+    <div class="tc-title">⚠ Momentos clave de facilitación</div>
+    <div class="tc-row"><div class="tc-icon">!</div><div class="tc-text"><strong>Glosario (10 min):</strong> Si algún alumno se traba en un término, permítele que pregunte a un compañero antes de buscar en el cuaderno. El aprendizaje entre pares es parte del diseño.</div></div>
+    <div class="tc-row"><div class="tc-icon">!</div><div class="tc-text"><strong>Momento "hackeé Netflix":</strong> Cuando cambien el texto del DevTools, PAUSA al grupo. Pregunta: "¿Tu amigo en su casa ve lo mismo?" Deja que debatan 1 minuto. La respuesta (no, solo cambian su copia local) genera más aprendizaje que cualquier explicación directa.</div></div>
+    <div class="tc-row"><div class="tc-icon">!</div><div class="tc-text"><strong>Editor en vivo:</strong> Proyecta tu pantalla con el editor y haz un cambio obvio en el CSS (fondo rojo, texto gigante) antes de que ellos lo hagan. Eso baja la ansiedad de "romper algo".</div></div>
+    <div class="tc-row"><div class="tc-icon">+</div><div class="tc-text"><strong>Para grupos avanzados:</strong> Pídeles que en JavaScript agreguen un <code>setInterval</code> que cambie el color de fondo automáticamente cada segundo.</div></div>
+    <div class="tc-row"><div class="tc-icon">+</div><div class="tc-text"><strong>Sin dispositivo:</strong> Trabaja en parejas de forma natural. No lo marques como diferencia.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Preguntas detonadoras para el cierre</div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">?</div><div class="step-text">"Si el HTML es la estructura, ¿dónde creen que vive el CSS de una página? ¿En el mismo archivo o en uno separado?"</div></div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">?</div><div class="step-text">"¿Por qué creen que las páginas tienen tanto código si solo se ven unos cuantos botones y textos?"</div></div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">?</div><div class="step-text">"¿Quién escribió todo el código de TikTok? ¿Una persona o un equipo? ¿Cuánto tiempo les tomaría?"</div></div>
+    <div class="step-row"><div class="step-num" style="background:var(--innova-orange)">?</div><div class="step-text">"Si recargas la página después de cambiar el texto en el DevTools, ¿qué pasa? ¿Por qué?"</div></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-ghost" onclick="go(4)">← Reflexión</button>
+    <button class="btn btn-primary" onclick="go(0)">↺ Reiniciar actividad</button>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <img src="data:image/png;base64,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" alt="Innova Schools">
+  <span>Páginas Web · 6.º Semestre · Prof. [Tu Nombre] · Clase 1 — Actividad de exploración</span>
+  <span>Innova Schools · {}</span>
+</footer>
+
+<script>
+// NAVIGATION
+const TOTAL = 6;
+function go(i) {
+  document.querySelectorAll('.panel').forEach((p,j) => p.classList.toggle('active', j===i));
+  document.querySelectorAll('.nav-step').forEach((b,j) => b.classList.toggle('active', j===i));
+  document.getElementById('progress').style.width = ((i+1)/TOTAL*100) + '%';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+document.getElementById('progress').style.width = (1/TOTAL*100) + '%';
+
+// KEYBOARD SHORTCUT
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') runCode();
+});
+
+// GLOSSARY
+const terms = [
+  { term: 'HTML', def: 'Lenguaje de marcado que define la estructura y el contenido de una página web. Sus siglas significan HyperText Markup Language.', hint: 'Siglas en inglés de HyperText Markup Language' },
+  { term: 'CSS', def: 'Lenguaje que describe cómo se ven los elementos HTML: colores, fuentes, tamaños y posiciones. Sus siglas significan Cascading Style Sheets.', hint: 'Siglas de Cascading Style Sheets' },
+  { term: 'JavaScript', def: 'Lenguaje de programación que da comportamiento interactivo a las páginas: reacciona a clics, anima elementos y se comunica con servidores.', hint: 'El lenguaje de la interactividad (una sola palabra)' },
+  { term: 'servidor', def: 'Computadora conectada a internet que almacena archivos de sitios web y los entrega a los navegadores cuando alguien los pide.', hint: 'La computadora que "sirve" las páginas (en español)' },
+  { term: 'navegador', def: 'Programa que interpreta HTML, CSS y JS para mostrar páginas web. Ejemplos: Chrome, Firefox, Safari, Edge.', hint: 'Chrome, Firefox o Safari son ejemplos (en español)' },
+  { term: 'HTTP', def: 'Protocolo de comunicación que define cómo se envían y reciben datos entre un navegador y un servidor en internet.', hint: 'Protocolo de transferencia de hipertexto (siglas)' },
+  { term: 'DevTools', def: 'Herramientas de desarrollo integradas en el navegador que permiten inspeccionar, editar y depurar el código de cualquier página web.', hint: 'Las herramientas de inspección del navegador (en inglés)' },
+  { term: 'cliente', def: 'En el modelo web, es el dispositivo o programa (como tu navegador) que solicita información a un servidor. La mitad del modelo cliente-servidor.', hint: 'El que hace las peticiones en el modelo cliente-servidor (en español)' },
+];
+
+let done = 0;
+const grid = document.getElementById('gloss-grid');
+
+terms.forEach((t, i) => {
+  const card = document.createElement('div');
+  card.className = 'gloss-card';
+  card.id = 'gc-' + i;
+  card.innerHTML = `
+    <div class="gloss-num">Término ${i+1} de ${terms.length}</div>
+    <div class="gloss-term" id="gt-${i}">${t.term}</div>
+    <div class="gloss-definition">${t.def}</div>
+    <div class="gloss-hint">💡 Pista: ${t.hint}</div>
+    <div class="gloss-input-wrap">
+      <input class="gloss-input" id="gi-${i}" placeholder="Escribe el término..." autocomplete="off" spellcheck="false" oninput="checkTerm(${i})">
+      <span class="gloss-badge" id="gb-${i}">✅</span>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+function checkTerm(i) {
+  const inp = document.getElementById('gi-' + i);
+  const card = document.getElementById('gc-' + i);
+  const badge = document.getElementById('gb-' + i);
+  const val = inp.value.trim().toLowerCase();
+  const correct = terms[i].term.toLowerCase();
+  if (val === correct) {
+    inp.classList.add('correct');
+    inp.classList.remove('wrong');
+    badge.classList.add('show');
+    if (!card.classList.contains('done')) {
+      card.classList.add('done');
+      done++;
+      updateGlossProgress();
+    }
+  } else if (val.length > 0) {
+    inp.classList.add('wrong');
+    inp.classList.remove('correct');
+  } else {
+    inp.classList.remove('wrong','correct');
+  }
+}
+
+function updateGlossProgress() {
+  const pct = (done / terms.length * 100);
+  document.getElementById('gloss-bar').style.width = pct + '%';
+  document.getElementById('gloss-count').textContent = done + ' / ' + terms.length;
+  if (done === terms.length) {
+    document.getElementById('btn-next-0').disabled = false;
+  }
+}
+
+// EDITOR
+const defaultHTML = document.getElementById('code-html').value;
+const defaultCSS  = document.getElementById('code-css').value;
+const defaultJS   = document.getElementById('code-js').value;
+
+function switchTab(lang) {
+  ['html','css','js'].forEach(l => {
+    document.getElementById('area-' + l).classList.toggle('active', l === lang);
+    document.querySelectorAll('.editor-tab').forEach(t => {
+      if (t.classList.contains(l)) t.classList.toggle('active', l === lang);
+    });
+  });
+}
+
+function runCode() {
+  const html = document.getElementById('code-html').value;
+  const css  = document.getElementById('code-css').value;
+  const js   = document.getElementById('code-js').value;
+  const frame = document.getElementById('preview-frame');
+  const doc = frame.contentDocument || frame.contentWindow.document;
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><head><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`);
+  doc.close();
+}
+
+// Auto-run on load
+window.addEventListener('load', () => { runCode(); });
+
+// Tab key in textareas
+document.querySelectorAll('.code-textarea').forEach(ta => {
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = ta.selectionStart, end = ta.selectionEnd;
+      ta.value = ta.value.substring(0,s) + '  ' + ta.value.substring(end);
+      ta.selectionStart = ta.selectionEnd = s + 2;
+    }
+  });
+});
+</script>
+</body>
+</html>
